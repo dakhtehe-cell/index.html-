@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مأموریت: هویت پنهان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#30284f;background:linear-gradient(135deg,#dff8ff,#f8eaff,#fff4d6);min-height:100vh}
+.wrap{max-width:950px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#5748bf;font-weight:900;margin:8px 0 16px}
+.panel{background:#ffffffed;border:2px solid white;border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 35px #5947a51c}
+.screen{display:none}.screen.active{display:block}
+.hero,.end{text-align:center}
+.robot{font-size:76px;width:115px;height:115px;border-radius:32px;background:linear-gradient(135deg,#c8f5ff,#eadfff);display:grid;place-items:center;margin:12px auto}
+h1{font-size:clamp(1.7rem,5vw,2.7rem);color:#5949c5;margin:8px}
+h2{margin:5px 0 12px}
+.muted{color:#77718f;line-height:2}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px;font-weight:800}
+.primary{background:linear-gradient(135deg,#6e5de0,#a174e9);color:white}
+.soft{background:white;border:2px solid #e6e0ff;color:#5848bd}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.stage{background:white;border:2px solid #eee8ff;border-radius:20px;padding:16px;text-align:center;box-shadow:0 6px 0 #ddd6f4}
+.stage .em{font-size:48px}
+.stage h3{margin:5px 0}.stage p{font-size:.88rem;color:#77718f}
+.stage button{width:100%;background:#eeeaff;color:#5748bd}
+.stage.lock{opacity:.5}
+.gamehead,.controls,.stats{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.stats span{background:#fff;border-radius:30px;padding:7px 12px}
+.stage-banner{display:flex;align-items:center;gap:15px;background:linear-gradient(110deg,#f0edff,#eafaff);border:2px solid white;border-radius:20px;padding:14px;margin-top:16px}
+.stage-art{width:38%;max-width:210px;min-height:110px;border-radius:17px;background:linear-gradient(135deg,#d8f6ff,#f2dcff);display:grid;place-items:center;font-size:70px}
+.stage-banner strong{display:block;color:#5546b9;font-size:1.05rem;margin-bottom:7px}
+.progress{height:11px;background:#eeeaff;border-radius:20px;margin:17px 0;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#43c5d6,#8168e8,#f16ca9);transition:.3s}
+.count{color:#77718f;font-size:.9rem}
+.question{font-size:clamp(1.15rem,4vw,1.6rem);font-weight:900;line-height:1.9;margin:18px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{background:#f0edff;color:#493b9e;border:2px solid #e2dcff;min-height:55px}
+.answer:nth-child(2){background:#fff0f6;border-color:#ffdeeb;color:#913b68}
+.answer:nth-child(3){background:#e9faff;border-color:#d0f3ff;color:#176c80}
+.answer:nth-child(4){background:#fff8df;border-color:#ffebac;color:#805c00}
+.answer.good{background:#dcf8e9!important;border-color:#65c99a!important;color:#176143!important}
+.answer.bad{background:#fff0ed!important;border-color:#ffaaa0!important;color:#9a3930!important}
+.answer:disabled{opacity:1}
+.feedback,.hint{padding:12px 14px;border-radius:14px;line-height:1.9;margin:12px 0;background:#f7f5ff}
+.hint{display:none;background:#fff8df;border:2px dashed #f0cb55}
+.hint.show{display:block}
+.hintbtn{background:#fff1c8;color:#755400;border:2px solid #ffe39a}
+.nav{background:white;border:2px solid #e6e0ff;color:#5546b9;min-width:105px}
+.nav:disabled{opacity:.4;cursor:not-allowed}
+.foot{text-align:center;color:#77718f;font-size:.8rem;margin:18px}
+.pw{max-width:500px;margin:18px auto;text-align:right}
+.pw input{width:100%;padding:13px;border:2px solid #ddd5ff;border-radius:13px;font:inherit;direction:ltr;text-align:left}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:drop 2.4s linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.stage-banner{gap:9px}.stage-art{width:35%;font-size:55px;min-height:90px}.wrap{padding:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<span>🌈 کارگاه ماجراجویی نیکو</span>
+<span>آموزگار: الهام داخته</span>
+</div>
+
+<section id="welcome" class="screen active">
+<div class="panel hero">
+<div class="robot">🤖</div>
+<h1>مأموریت: هویت پنهان</h1>
+<p class="muted">سلام قهرمان! من نیکو هستم. با هم یاد می‌گیریم چطور از هویت و حساب کاربری‌مان مراقبت کنیم. آماده‌ای؟</p>
+<button class="primary" onclick="mapScreen()">🚀 شروع ماجراجویی</button>
+<p class="muted">۵ مرحله • راهنمایی نیکو • ستاره و جشن</p>
+</div>
+</section>
+
+<section id="mapScreen" class="screen">
+<div class="panel">
+<div class="hero">
+<div class="robot" style="width:80px;height:80px;font-size:50px">🤖</div>
+<h2>نقشه مأموریت‌ها</h2>
+<p class="muted">مرحله‌ها را به ترتیب کامل کن تا مسیر بعدی باز شود.</p>
+</div>
+<div id="map" class="map"></div>
+</div>
+</section>
+
+<section id="game" class="screen">
+<div class="panel">
+<div class="gamehead">
+<b><span id="stageEmoji"></span> <span id="stageName"></span></b>
+<div class="stats">
+<span>⭐ <b id="stars">۰</b></span>
+<span>❤️ <b id="hearts">۳</b></span>
+</div>
+</div>
+
+<div class="stage-banner">
+<div class="stage-art" id="stageArt"></div>
+<div>
+<strong id="stageImageName"></strong>
+<span>مأموریت این بخش را با کمک نیکو انجام بده!</span>
+</div>
+</div>
+
+<div class="progress"><div id="bar"></div></div>
+<div class="count" id="count"></div>
+<div class="question" id="question"></div>
+<div id="answers" class="answers"></div>
+<div id="feedback" class="feedback">پاسخت را انتخاب کن.</div>
+<button class="hintbtn" id="hintButton" onclick="hint()">💡 از نیکو راهنمایی بگیر</button>
+<div id="hint" class="hint"></div>
+
+<div class="controls">
+<button class="nav" id="prev" onclick="prev()">→ سؤال قبلی</button>
+<button class="soft" onclick="mapScreen()">نقشه مراحل</button>
+<button class="nav" id="next" onclick="next()" disabled>سؤال بعدی ←</button>
+</div>
+</div>
+</section>
+
+<section id="finish" class="screen">
+<div class="panel end" id="finishContent"></div>
+</section>
+
+<div class="foot">بازی آموزشی «مأموریت: هویت پنهان» • آموزگار: الهام داخته</div>
+</div>
+<div id="confetti" class="confetti"></div>
+
+<script>
+const S=[
+{
+name:'هویت من در دنیای مجازی',e:'🪪',art:'🪪',d:'با هویت دیجیتال آشنا شو',t:'tf',
+q:[
+['آیا نام کاربری می‌تواند با نام واقعی ما متفاوت باشد؟',1,'نام کاربری می‌تواند یک نام مستعار باشد.'],
+['آیا نشانی خانه جزو اطلاعات شخصی ماست؟',1,'نشانی خانه می‌تواند ما را در دنیای واقعی پیدا کند.'],
+['آیا همه افراد در فضای مجازی هویت واقعی خود را نشان می‌دهند؟',0,'بعضی افراد از نام یا تصویر غیرواقعی استفاده می‌کنند.'],
+['آیا لازم است اطلاعات شخصی خود را برای افراد ناشناس بفرستیم؟',0,'اطلاعات شخصی را نباید برای افراد ناشناس فرستاد.'],
+['آیا عکس و شماره تلفن ما می‌توانند اطلاعات شخصی باشند؟',1,'عکس و شماره تلفن هم اطلاعات شخصی هستند.'],
+['آیا می‌توانیم در فضای مجازی از نام مستعار استفاده کنیم؟',1,'نام مستعار می‌تواند به جای نام واقعی استفاده شود.'],
+['آیا هر چیزی که در اینترنت می‌بینیم حتماً واقعی است؟',0,'هر مطلب یا تصویری در اینترنت لزوماً واقعی نیست.'],
+['آیا باید از هویت واقعی خود در فضای مجازی محافظت کنیم؟',1,'مراقبت از اطلاعات هویتی به حفظ امنیت ما کمک می‌کند.']
+]
+},
+{
+name:'پشت نقاب ناشناس',e:'🎭',art:'🎭',d:'حساب‌های ناشناس را بشناس',t:'tf',
+q:[
+['ممکن است یک حساب کاربری با نام و عکس غیرواقعی ساخته شده باشد.',1,'نام و تصویر یک حساب همیشه هویت صاحب آن را ثابت نمی‌کند.'],
+['هر حسابی که عکس و نام واقعی دارد، حتماً متعلق به همان شخص است.',0,'ممکن است کسی از نام و عکس فرد دیگری استفاده کند.'],
+['ممکن است یک نفر چند حساب کاربری مختلف داشته باشد.',1,'یک فرد می‌تواند بیش از یک حساب داشته باشد.'],
+['حساب کاربری ناشناس همیشه خطرناک است.',0,'ناشناس بودن به‌تنهایی برای قضاوت کافی نیست؛ باید بررسی کنیم.'],
+['تعداد زیاد دنبال‌کننده‌ها، واقعی بودن یک حساب را ثابت می‌کند.',0,'تعداد دنبال‌کننده‌ها هویت صاحب حساب را ثابت نمی‌کند.'],
+['بهتر است پیش از اعتماد به یک حساب، واقعی بودن آن را بررسی کنیم.',1,'بررسی حساب کمک می‌کند با احتیاط تصمیم بگیریم.'],
+['حساب جعلی ممکن است خودش را به جای یک فرد واقعی معرفی کند.',1,'حساب جعلی می‌تواند از نام یا تصویر دیگران استفاده کند.'],
+['اگر حسابی نام و تصویر دوستمان را داشته باشد، بدون بررسی مطمئن می‌شویم خودش است.',0,'برای اطمینان، هویت دوستمان را از راهی مطمئن بررسی می‌کنیم.']
+]
+},
+{
+name:'به چه کسی اعتماد کنم؟',e:'🤝',art:'🤝',d:'اعتماد امن را تمرین کن',t:'mc',
+q:[
+['رمز حسابمان را به چه کسی می‌دهیم؟',['دوست صمیمی','هیچ‌کس','همکلاسی','همسایه'],1,'رمز عبور باید محرمانه بماند.'],
+['اگر کسی رمز حسابمان را خواست، چه کنیم؟',['رمز را بفرستیم','رمز را برایش بخوانیم','درخواستش را نپذیریم','رمز را در گروه بگذاریم'],2,'رمز عبور را برای دیگران نمی‌فرستیم.'],
+['کدام حساب قابل اعتمادتر است؟',['حساب ناشناس','حسابی با هویت بررسی‌شده','حساب بدون مشخصات','حسابی با نام عجیب'],1,'هویت حساب را از راه‌های مطمئن بررسی می‌کنیم.'],
+['اگر پیام مشکوکی دریافت کردیم، چه کنیم؟',['سریع پاسخ دهیم','آن را برای همه بفرستیم','با بزرگ‌تر مورد اعتماد مشورت کنیم','روی پیوند آن بزنیم'],2,'در پیام‌های مشکوک عجله نمی‌کنیم و کمک می‌گیریم.'],
+['آیا باید رمز حسابمان را به دوستان بدهیم؟',['بله','فقط به دوستان نزدیک','خیر','اگر درخواست کنند'],2,'حتی دوستان نزدیک هم نباید رمز ما را بدانند.'],
+['برای اطمینان از هویت یک حساب چه کنیم؟',['فقط عکسش را ببینیم','اطلاعاتش را بررسی کنیم','تعداد دنبال‌کننده‌ها را بشماریم','به همه پیام‌هایش اعتماد کنیم'],1,'فقط به عکس یا تعداد دنبال‌کننده‌ها تکیه نمی‌کنیم.'],
+['اگر کسی خودش را پشتیبان برنامه معرفی کرد و رمز خواست، چه کنیم؟',['رمز را بدهیم','از راه رسمی بررسی کنیم','رمز را برایش بنویسیم','از او رمز بخواهیم'],1,'رمز را در پیام برای کسی نمی‌فرستیم؛ از راه رسمی بررسی می‌کنیم.'],
+['کدام کار به محافظت از حساب کمک می‌کند؟',['انتخاب رمز مناسب','گفتن رمز به دوستان','استفاده از رمز ساده','باز گذاشتن حساب در گوشی دیگران'],0,'رمز مناسب یکی از راه‌های مراقبت از حساب است.']
+]
+},
+{
+name:'مراقب حسابم هستم!',e:'🛡️',art:'🛡️',d:'از حساب خودت مراقبت کن',t:'mix',
+q:[
+['آیا رمز عبور باید به‌راحتی حدس‌زدنی باشد؟',['بله','خیر'],1,'رمزی انتخاب کن که دیگران نتوانند به‌راحتی حدس بزنند.'],
+['آیا بهتر است برای همه حساب‌ها یک رمز داشته باشیم؟',['بله','خیر'],1,'اگر یک رمز فاش شود، چند حساب در خطر می‌افتند.'],
+['آیا ترکیب حروف و عدد به قوی‌تر شدن رمز کمک می‌کند؟',['بله','خیر'],0,'ترکیب چند نوع نویسه، حدس زدن رمز را دشوارتر می‌کند.'],
+['آیا باید از حساب خود در گوشی دیگران خارج شویم؟',['بله','خیر'],0,'پس از استفاده از دستگاه دیگران، از حساب خارج شو.'],
+['آیا باید رمز حسابمان را در اختیار دوستانمان بگذاریم؟',['بله','خیر'],1,'رمز عبور باید محرمانه بماند.'],
+['آیا بهتر است از رمز عبور خود محافظت کنیم؟',['بله','خیر'],0,'رمز، کلید ورود به حساب توست.'],
+['تأیید دومرحله‌ای چه کمکی می‌کند؟',['امنیت بیشتر حساب','کند شدن اینترنت','زیاد شدن دنبال‌کننده‌ها','تغییر عکس حساب'],0,'این روش یک مرحله بررسی اضافه برای ورود ایجاد می‌کند.'],
+['اگر حسابمان در گوشی دیگری باز بود، چه کاری انجام دهیم؟',['گوشی را رها کنیم','از حساب خارج شویم','رمز را به صاحب گوشی بدهیم','حساب را به دوستمان بسپاریم'],1,'از حساب خود خارج شو و اگر لازم بود از بزرگ‌تر کمک بگیر.']
+]
+},
+{
+name:'نگهبان هویت دیجیتال',e:'🔐',art:'🔐',d:'مأموریت پایانی: ساخت رمز تمرینی',t:'mc',
+q:[
+['رمز قوی چه ویژگی‌ای دارد؟',['کوتاه و ساده است','به‌راحتی حدس زده می‌شود','ترکیبی و دشوار برای حدس زدن است','نام و تاریخ تولد ماست'],2,'رمز خوب نباید به‌راحتی حدس زده شود.'],
+['آیا رمز عبور باید به‌راحتی حدس زده شود؟',['بله','خیر'],1,'دیگران نباید بتوانند رمز را آسان حدس بزنند.'],
+['آیا ترکیب حروف و عدد به قوی‌تر شدن رمز کمک می‌کند؟',['بله','خیر'],0,'ترکیب حروف و عدد می‌تواند رمز را دشوارتر کند.'],
+['آیا تاریخ تولد، انتخاب مناسبی برای رمز است؟',['بله','خیر'],1,'تاریخ تولد ممکن است برای دیگران قابل حدس باشد.']
+]
+}
+];
+
+let stage=0,qi=0,open=1,stars=0,hearts=3;
+let done=S.map(s=>Array(s.q.length).fill(null));
+let hints=S.map(s=>Array(s.q.length).fill(false));
+let passwordWon=false;
+
+function screen(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function fa(n){return n.toLocaleString('fa-IR')}
+function correctAnswer(s,q){
+ return s.t==='tf'?(q[1]?0:1):q[2];
+}
+function mapScreen(){
+ let m=document.getElementById('map');m.innerHTML='';
+ S.forEach((s,i)=>{
+  let ok=i<open,complete=done[i].every(v=>v!==null);
+  let d=document.createElement('div');
+  d.className='stage'+(ok?'':' lock');
+  d.innerHTML=`<div class="em">${s.e}</div>
+  <h3>مرحله ${fa(i+1)}: ${s.name}</h3>
+  <p>${s.d}</p>
+  <button ${ok?'':'disabled'} onclick="start(${i})">${complete?'⭐ مرور مرحله':'🔓 شروع مرحله'}</button>`;
+  m.appendChild(d);
+ });
+ screen('mapScreen');
+}
+function start(i){stage=i;qi=0;screen('game');render()}
+function render(){
+ let s=S[stage],q=s.q[qi],chosen=done[stage][qi],correct=correctAnswer(s,q);
+ document.getElementById('stageEmoji').textContent=s.e;
+ document.getElementById('stageName').textContent=s.name;
+ document.getElementById('stageArt').textContent=s.art;
+ document.getElementById('stageImageName').textContent='مرحله '+fa(stage+1)+' : '+s.name;
+ document.getElementById('stars').textContent=fa(stars);
+ document.getElementById('hearts').textContent=fa(hearts);
+ document.getElementById('count').textContent=`سؤال ${fa(qi+1)} از ${fa(s.q.length)}`;
+ document.getElementById('bar').style.width=((qi+1)/s.q.length*100)+'%';
+ document.getElementById('question').textContent=q[0];
+
+ let labels=(s.t==='tf')?['درست','نادرست']:q[1];
+ let a=document.getElementById('answers');a.innerHTML='';
+ labels.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='answer';b.textContent=v;
+  if(chosen!==null){
+   b.disabled=true;
+   if(i===correct)b.classList.add('good');
+   else if(i===chosen)b.classList.add('bad');
+  }else b.onclick=()=>choose(i);
+  a.appendChild(b);
+ });
+ let fb=document.getElementById('feedback');
+ if(chosen===null)fb.textContent='پاسخت را انتخاب کن؛ اگر کمک خواستی از نیکو بپرس.';
+ else fb.textContent=(chosen===correct?'آفرین! پاسخ درست است. 🌟 ':'اشکالی ندارد؛ از اشتباهت یاد بگیر. ')+q[s.t==='tf'?2:3];
+
+ let h=document.getElementById('hint');
+ h.classList.toggle('show',hints[stage][qi]);
+ h.textContent='💡 '+q[s.t==='tf'?2:3];
+ document.getElementById('prev').disabled=qi===0;
+ document.getElementById('next').disabled=chosen===null;
+ document.getElementById('next').textContent=qi===s.q.length-1?'پایان مرحله ✓':'سؤال بعدی ←';
+ document.getElementById('hintButton').style.display=chosen===null?'inline-block':'none';
+}
+function choose(i){
+ let s=S[stage],q=s.q[qi],correct=correctAnswer(s,q);
+ if(done[stage][qi]!==null)return;
+ done[stage][qi]=i;
+ if(i===correct){stars++;confetti();}
+ else hearts=Math.max(0,hearts-1);
+ render();
+}
+function hint(){
+ hints[stage][qi]=true;
+ document.getElementById('hint').classList.add('show');
+ document.getElementById('hint').textContent='💡 '+S[stage].q[qi][S[stage].t==='tf'?2:3];
+}
+function prev(){if(qi>0){qi--;render()}}
+function next(){
+ if(qi<S[stage].q.length-1){qi++;render();return}
+ if(stage===4){passwordMission();return}
+ open=Math.max(open,stage+2);
+ document.getElementById('finishContent').innerHTML=`
+ <div style="font-size:70px">🎉</div>
+ <h2>آفرین قهرمان!</h2>
+ <p class="muted">مرحله ${fa(stage+1)} را تمام کردی.</p>
+ <p>ستاره‌های تو: ⭐ ${fa(stars)}</p>
+ <button class="primary" onclick="mapScreen()">بازگشت به نقشه مراحل</button>`;
+ screen('finish');
+}
+function passwordMission(){
+ document.getElementById('finishContent').innerHTML=`
+ <div style="font-size:70px">🔐</div>
+ <h2>مأموریت ویژه نیکو!</h2>
+ <p class="muted">یک رمز تمرینی و غیرواقعی بساز. از رمز واقعی حساب‌هایت استفاده نکن.</p>
+ <div class="pw">
+ <label for="pw"><b>رمز تمرینی:</b></label>
+ <input id="pw" type="password" autocomplete="off" placeholder="یک رمز تمرینی وارد کن">
+ <p class="muted">رمز تو ذخیره یا ارسال نمی‌شود؛ فقط همین‌جا بررسی می‌شود.</p>
+ <div id="result" class="feedback">رمز باید دست‌کم ۸ نویسه و شامل حرف و عدد باشد.</div>
+ </div>
+ <button class="primary" onclick="checkPw()">بررسی رمز تمرینی</button>
+ <button class="soft" onclick="mapScreen()">بازگشت به نقشه</button>`;
+ screen('finish');
+}
+function checkPw(){
+ if(passwordWon)return;
+ let el=document.getElementById('pw'),v=el.value;
+ let r=document.getElementById('result');
+ let okLen=[...v].length>=8;
+ let letter=/[A-Za-z\u0600-\u06FF]/.test(v);
+ let number=/[0-9۰-۹]/.test(v);
+ el.value='';
+ if(okLen&&letter&&number){
+  passwordWon=true;
+  r.textContent='آفرین! مأموریت را با موفقیت انجام دادی! 🏆🎉';
+  r.style.background='#dcf8e9';
+  stars++;confetti();
+  document.getElementById('finishContent').insertAdjacentHTML('beforeend',
+  '<p><b>🏆 قهرمان هویت دیجیتال شدی!</b></p><button class="primary" onclick="mapScreen()">دیدن نقشه مراحل</button>');
+ }else{
+  let miss=[];
+  if(!okLen)miss.push('حداقل ۸ نویسه');
+  if(!letter)miss.push('حرف');
+  if(!number)miss.push('عدد');
+  r.textContent='یک بار دیگر تلاش کن؛ رمزت به '+miss.join(' و ')+' نیاز دارد.';
+ }
+}
+function confetti(){
+ let c=document.getElementById('confetti');
+ let colors=['#ff6fae','#ffd45e','#4ac69b','#43b9d5','#8b72ed'];
+ for(let i=0;i<45;i++){
+  let x=document.createElement('i');
+  x.style.left=Math.random()*100+'%';
+  x.style.background=colors[i%colors.length];
+  x.style.animationDelay=Math.random()*.6+'s';
+  c.appendChild(x);
+  setTimeout(()=>x.remove(),2800);
+ }
+}
+</script>
+</body>
+</html>
