@@ -6,57 +6,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مأموریت: هویت پنهان</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#30284f;background:linear-gradient(135deg,#dff8ff,#f8eaff,#fff4d6);min-height:100vh}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#30284f;background:linear-gradient(135deg,#bcecff,#eadcff,#ffe3ee,#fff1c9);min-height:100vh}
 .wrap{max-width:950px;margin:auto;padding:14px}
 .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#5748bf;font-weight:900;margin:8px 0 16px}
-.panel{background:#ffffffed;border:2px solid white;border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 35px #5947a51c}
+.panel{background:#ffffffed;border:3px solid white;border-radius:30px;padding:clamp(16px,4vw,30px);box-shadow:0 15px 40px #5947a52b}
 .screen{display:none}.screen.active{display:block}
 .hero,.end{text-align:center}
-.robot{font-size:76px;width:115px;height:115px;border-radius:32px;background:linear-gradient(135deg,#c8f5ff,#eadfff);display:grid;place-items:center;margin:12px auto}
+.robot{font-size:76px;width:120px;height:120px;border-radius:38px;background:linear-gradient(135deg,#9eeaff,#e4caff);display:grid;place-items:center;margin:12px auto;box-shadow:0 9px 0 #c6b2ed}
 h1{font-size:clamp(1.7rem,5vw,2.7rem);color:#5949c5;margin:8px}
 h2{margin:5px 0 12px}
 .muted{color:#77718f;line-height:2}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px;font-weight:800}
-.primary{background:linear-gradient(135deg,#6e5de0,#a174e9);color:white}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 17px;font-weight:800;transition:.15s}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(120deg,#6656d8,#a36ce8);color:white;box-shadow:0 5px 0 #5141ae}
 .soft{background:white;border:2px solid #e6e0ff;color:#5848bd}
-.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.stage{background:white;border:2px solid #eee8ff;border-radius:20px;padding:16px;text-align:center;box-shadow:0 6px 0 #ddd6f4}
-.stage .em{font-size:48px}
-.stage h3{margin:5px 0}.stage p{font-size:.88rem;color:#77718f}
-.stage button{width:100%;background:#eeeaff;color:#5748bd}
-.stage.lock{opacity:.5}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stage{background:linear-gradient(145deg,#fff,#f4f0ff);border:2px solid #e5dcff;border-radius:24px;padding:17px;text-align:center;box-shadow:0 7px 0 #d9cef5}
+.stage:nth-child(2){background:linear-gradient(145deg,#fff,#fff0f5)}
+.stage:nth-child(3){background:linear-gradient(145deg,#fff,#e9faff)}
+.stage:nth-child(4){background:linear-gradient(145deg,#fff,#eafff3)}
+.stage:nth-child(5){background:linear-gradient(145deg,#fff,#fff5d9)}
+.stage .em{font-size:58px}
+.stage h3{margin:7px 0}.stage p{font-size:.88rem;color:#77718f}
+.stage button{width:100%;background:#e9e3ff;color:#5748bd}
+.stage.lock{opacity:.55}
 .gamehead,.controls,.stats{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
-.stats span{background:#fff;border-radius:30px;padding:7px 12px}
-.stage-banner{display:flex;align-items:center;gap:15px;background:linear-gradient(110deg,#f0edff,#eafaff);border:2px solid white;border-radius:20px;padding:14px;margin-top:16px}
-.stage-art{width:38%;max-width:210px;min-height:110px;border-radius:17px;background:linear-gradient(135deg,#d8f6ff,#f2dcff);display:grid;place-items:center;font-size:70px}
+.stats span{background:#fff;border-radius:30px;padding:7px 12px;box-shadow:0 3px 8px #ddd}
+.stage-banner{display:flex;align-items:center;gap:15px;background:linear-gradient(110deg,#f0edff,#eafaff);border:2px solid white;border-radius:23px;padding:14px;margin-top:16px}
+.stage-art{width:38%;max-width:210px;min-height:120px;border-radius:19px;background:linear-gradient(135deg,#d8f6ff,#f2dcff);display:grid;place-items:center;font-size:76px}
 .stage-banner strong{display:block;color:#5546b9;font-size:1.05rem;margin-bottom:7px}
-.progress{height:11px;background:#eeeaff;border-radius:20px;margin:17px 0;overflow:hidden}
+.progress{height:13px;background:#eeeaff;border-radius:20px;margin:17px 0;overflow:hidden}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,#43c5d6,#8168e8,#f16ca9);transition:.3s}
 .count{color:#77718f;font-size:.9rem}
-.question{font-size:clamp(1.15rem,4vw,1.6rem);font-weight:900;line-height:1.9;margin:18px 0}
+.question{font-size:clamp(1.15rem,4vw,1.55rem);font-weight:900;line-height:1.9;margin:18px 0}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.answer{background:#f0edff;color:#493b9e;border:2px solid #e2dcff;min-height:55px}
+.answer{background:#f0edff;color:#493b9e;border:2px solid #e2dcff;min-height:58px}
 .answer:nth-child(2){background:#fff0f6;border-color:#ffdeeb;color:#913b68}
 .answer:nth-child(3){background:#e9faff;border-color:#d0f3ff;color:#176c80}
 .answer:nth-child(4){background:#fff8df;border-color:#ffebac;color:#805c00}
 .answer.good{background:#dcf8e9!important;border-color:#65c99a!important;color:#176143!important}
 .answer.bad{background:#fff0ed!important;border-color:#ffaaa0!important;color:#9a3930!important}
 .answer:disabled{opacity:1}
-.feedback,.hint{padding:12px 14px;border-radius:14px;line-height:1.9;margin:12px 0;background:#f7f5ff}
+.feedback,.hint{padding:12px 14px;border-radius:16px;line-height:1.9;margin:12px 0;background:#f7f5ff}
 .hint{display:none;background:#fff8df;border:2px dashed #f0cb55}
 .hint.show{display:block}
 .hintbtn{background:#fff1c8;color:#755400;border:2px solid #ffe39a}
 .nav{background:white;border:2px solid #e6e0ff;color:#5546b9;min-width:105px}
 .nav:disabled{opacity:.4;cursor:not-allowed}
 .foot{text-align:center;color:#77718f;font-size:.8rem;margin:18px}
-.pw{max-width:500px;margin:18px auto;text-align:right}
-.pw input{width:100%;padding:13px;border:2px solid #ddd5ff;border-radius:13px;font:inherit;direction:ltr;text-align:left}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pw{max-width:550px;margin:18px auto;text-align:right}
+.pw input{width:100%;padding:14px;border:2px solid #ddd5ff;border-radius:13px;font:inherit;direction:ltr;text-align:left}
+.meter{height:14px;border-radius:20px;background:#eee;margin:10px 0;overflow:hidden}
+.meter div{height:100%;width:0;transition:.25s;background:#d9534f}
+.level{font-weight:900;margin:8px 0}
+.checks{display:grid;gap:7px;margin:12px 0}
+.checks span{padding:8px 10px;background:#f5f2ff;border-radius:10px;font-size:.9rem}
+.goodtxt{color:#16845b}.badtxt{color:#b34c43}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:drop 2.4s linear forwards}
 @keyframes drop{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
-@media(max-width:520px){.answers{grid-template-columns:1fr}.stage-banner{gap:9px}.stage-art{width:35%;font-size:55px;min-height:90px}.wrap{padding:9px}}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.stage-banner{gap:9px}.stage-art{width:35%;font-size:58px;min-height:95px}.wrap{padding:9px}}
 </style>
 </head>
 <body>
@@ -79,7 +90,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <section id="mapScreen" class="screen">
 <div class="panel">
 <div class="hero">
-<div class="robot" style="width:80px;height:80px;font-size:50px">🤖</div>
+<div class="robot" style="width:85px;height:85px;font-size:52px">🤖</div>
 <h2>نقشه مأموریت‌ها</h2>
 <p class="muted">مرحله‌ها را به ترتیب کامل کن تا مسیر بعدی باز شود.</p>
 </div>
@@ -96,7 +107,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <span>❤️ <b id="hearts">۳</b></span>
 </div>
 </div>
-
 <div class="stage-banner">
 <div class="stage-art" id="stageArt"></div>
 <div>
@@ -104,7 +114,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <span>مأموریت این بخش را با کمک نیکو انجام بده!</span>
 </div>
 </div>
-
 <div class="progress"><div id="bar"></div></div>
 <div class="count" id="count"></div>
 <div class="question" id="question"></div>
@@ -112,7 +121,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <div id="feedback" class="feedback">پاسخت را انتخاب کن.</div>
 <button class="hintbtn" id="hintButton" onclick="hint()">💡 از نیکو راهنمایی بگیر</button>
 <div id="hint" class="hint"></div>
-
 <div class="controls">
 <button class="nav" id="prev" onclick="prev()">→ سؤال قبلی</button>
 <button class="soft" onclick="mapScreen()">نقشه مراحل</button>
@@ -124,7 +132,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <section id="finish" class="screen">
 <div class="panel end" id="finishContent"></div>
 </section>
-
 <div class="foot">بازی آموزشی «مأموریت: هویت پنهان» • آموزگار: الهام داخته</div>
 </div>
 <div id="confetti" class="confetti"></div>
@@ -132,7 +139,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 17px
 <script>
 const S=[
 {
-name:'هویت من در دنیای مجازی',e:'🪪',art:'🪪',d:'با هویت دیجیتال آشنا شو',t:'tf',
+name:'هویت من در دنیای مجازی',e:'🪪',art:'🪪',d:'با هویت دیجیتال آشنا شو',t:'yesno',
 q:[
 ['آیا نام کاربری می‌تواند با نام واقعی ما متفاوت باشد؟',1,'نام کاربری می‌تواند یک نام مستعار باشد.'],
 ['آیا نشانی خانه جزو اطلاعات شخصی ماست؟',1,'نشانی خانه می‌تواند ما را در دنیای واقعی پیدا کند.'],
@@ -171,7 +178,7 @@ q:[
 ]
 },
 {
-name:'مراقب حسابم هستم!',e:'🛡️',art:'🛡️',d:'از حساب خودت مراقبت کن',t:'mix',
+name:'مراقب حسابم هستم!',e:'🛡️',art:'🛡️',d:'از حساب خودت مراقبت کن',t:'mc',
 q:[
 ['آیا رمز عبور باید به‌راحتی حدس‌زدنی باشد؟',['بله','خیر'],1,'رمزی انتخاب کن که دیگران نتوانند به‌راحتی حدس بزنند.'],
 ['آیا بهتر است برای همه حساب‌ها یک رمز داشته باشیم؟',['بله','خیر'],1,'اگر یک رمز فاش شود، چند حساب در خطر می‌افتند.'],
@@ -205,7 +212,7 @@ function screen(id){
 }
 function fa(n){return n.toLocaleString('fa-IR')}
 function correctAnswer(s,q){
- return s.t==='tf'?(q[1]?0:1):q[2];
+ return s.t==='yesno'?(q[1]?0:1):s.t==='tf'?(q[1]?0:1):q[2];
 }
 function mapScreen(){
  let m=document.getElementById('map');m.innerHTML='';
@@ -234,7 +241,7 @@ function render(){
  document.getElementById('bar').style.width=((qi+1)/s.q.length*100)+'%';
  document.getElementById('question').textContent=q[0];
 
- let labels=(s.t==='tf')?['درست','نادرست']:q[1];
+ let labels=s.t==='yesno'?['بله','خیر']:s.t==='tf'?['درست','نادرست']:q[1];
  let a=document.getElementById('answers');a.innerHTML='';
  labels.forEach((v,i)=>{
   let b=document.createElement('button');
@@ -248,11 +255,11 @@ function render(){
  });
  let fb=document.getElementById('feedback');
  if(chosen===null)fb.textContent='پاسخت را انتخاب کن؛ اگر کمک خواستی از نیکو بپرس.';
- else fb.textContent=(chosen===correct?'آفرین! پاسخ درست است. 🌟 ':'اشکالی ندارد؛ از اشتباهت یاد بگیر. ')+q[s.t==='tf'?2:3];
+ else fb.textContent=(chosen===correct?'آفرین! پاسخ درست است. 🌟 ':'اشکالی ندارد؛ از اشتباهت یاد بگیر. ')+q[2+(s.t==='mc'?1:0)];
 
  let h=document.getElementById('hint');
  h.classList.toggle('show',hints[stage][qi]);
- h.textContent='💡 '+q[s.t==='tf'?2:3];
+ h.textContent='💡 '+(s.t==='mc'?q[3]:q[2]);
  document.getElementById('prev').disabled=qi===0;
  document.getElementById('next').disabled=chosen===null;
  document.getElementById('next').textContent=qi===s.q.length-1?'پایان مرحله ✓':'سؤال بعدی ←';
@@ -268,8 +275,9 @@ function choose(i){
 }
 function hint(){
  hints[stage][qi]=true;
+ let s=S[stage],q=s.q[qi];
  document.getElementById('hint').classList.add('show');
- document.getElementById('hint').textContent='💡 '+S[stage].q[qi][S[stage].t==='tf'?2:3];
+ document.getElementById('hint').textContent='💡 '+(s.t==='mc'?q[3]:q[2]);
 }
 function prev(){if(qi>0){qi--;render()}}
 function next(){
@@ -277,50 +285,104 @@ function next(){
  if(stage===4){passwordMission();return}
  open=Math.max(open,stage+2);
  document.getElementById('finishContent').innerHTML=`
- <div style="font-size:70px">🎉</div>
+ <div style="font-size:75px">🎉</div>
  <h2>آفرین قهرمان!</h2>
  <p class="muted">مرحله ${fa(stage+1)} را تمام کردی.</p>
  <p>ستاره‌های تو: ⭐ ${fa(stars)}</p>
  <button class="primary" onclick="mapScreen()">بازگشت به نقشه مراحل</button>`;
  screen('finish');
 }
+
 function passwordMission(){
  document.getElementById('finishContent').innerHTML=`
  <div style="font-size:70px">🔐</div>
  <h2>مأموریت ویژه نیکو!</h2>
- <p class="muted">یک رمز تمرینی و غیرواقعی بساز. از رمز واقعی حساب‌هایت استفاده نکن.</p>
+ <p class="muted">یک رمز تمرینی و غیرواقعی بساز. هرگز رمز واقعی حساب‌هایت را اینجا وارد نکن.</p>
  <div class="pw">
  <label for="pw"><b>رمز تمرینی:</b></label>
- <input id="pw" type="password" autocomplete="off" placeholder="یک رمز تمرینی وارد کن">
- <p class="muted">رمز تو ذخیره یا ارسال نمی‌شود؛ فقط همین‌جا بررسی می‌شود.</p>
- <div id="result" class="feedback">رمز باید دست‌کم ۸ نویسه و شامل حرف و عدد باشد.</div>
+ <input id="pw" type="password" autocomplete="off" placeholder="یک رمز تمرینی وارد کن" oninput="ratePassword()">
+ <div class="meter"><div id="meterBar"></div></div>
+ <div id="level" class="level">قدرت رمز: هنوز بررسی نشده</div>
+ <div id="checks" class="checks">
+ <span>○ حداقل ۸ نویسه</span>
+ <span>○ دارای حروف</span>
+ <span>○ دارای عدد</span>
+ <span>○ دارای نشانه ویژه</span>
+ </div>
+ <div id="result" class="feedback">با تایپ کردن، نیکو قدرت رمز را بررسی می‌کند.</div>
+ <p class="muted">رمز تو ذخیره یا ارسال نمی‌شود و پس از بررسی پاک خواهد شد.</p>
  </div>
  <button class="primary" onclick="checkPw()">بررسی رمز تمرینی</button>
  <button class="soft" onclick="mapScreen()">بازگشت به نقشه</button>`;
  screen('finish');
 }
+function ratePassword(){
+ let v=document.getElementById('pw').value;
+ let len=[...v].length;
+ let letter=/[A-Za-z\u0600-\u06FF]/.test(v);
+ let upper=/[A-Z]/.test(v);
+ let lower=/[a-z]/.test(v);
+ let number=/[0-9۰-۹]/.test(v);
+ let symbol=/[^A-Za-z0-9\u0600-\u06FF]/.test(v);
+ let common=/^(123456|12345678|password|qwerty|111111|000000|۱۲۳۴۵۶|۱۲۳۴۵۶۷۸)$/i.test(v);
+ let score=0;
+ if(len>=8)score++;
+ if(len>=12)score++;
+ if(letter&&number)score++;
+ if(upper&&lower)score++;
+ if(symbol)score++;
+ if(common||len<6)score=0;
+ let level=score<=1?'ضعیف':score<=2?'متوسط':score<=3?'خوب':'عالی';
+ let color=score<=1?'#d9534f':score<=2?'#e9a23b':score<=3?'#35a978':'#8062d9';
+ document.getElementById('meterBar').style.width=(score*20)+'%';
+ document.getElementById('meterBar').style.background=color;
+ document.getElementById('level').textContent='قدرت رمز: '+(v?level:'هنوز بررسی نشده');
+ document.getElementById('level').style.color=color;
+ let items=[
+ [len>=8,'حداقل ۸ نویسه'],
+ [letter,'دارای حروف'],
+ [number,'دارای عدد'],
+ [symbol,'دارای نشانه ویژه'],
+ [upper&&lower,'ترکیب حروف کوچک و بزرگ']
+ ];
+ document.getElementById('checks').innerHTML=items.map(x=>`<span class="${x[0]?'goodtxt':'badtxt'}">${x[0]?'✓':'○'} ${x[1]}</span>`).join('');
+ let msg=!v?'با تایپ کردن، نیکو قدرت رمز را بررسی می‌کند.':
+ common?'این رمز خیلی رایج و قابل حدس است. رمز دیگری انتخاب کن.':
+ score<=1?'رمز ضعیف است؛ طول آن را بیشتر کن و از ترکیب حروف و عدد استفاده کن.':
+ score===2?'رمز متوسط است؛ می‌توانی آن را قوی‌تر کنی.':
+ score===3?'رمز خوب است؛ با افزودن نشانه و تنوع بیشتر، بهتر می‌شود.':
+ 'آفرین! این رمز تمرینی ویژگی‌های خوبی دارد. باز هم از اطلاعات شخصی استفاده نکن.';
+ document.getElementById('result').textContent=msg;
+}
 function checkPw(){
  if(passwordWon)return;
  let el=document.getElementById('pw'),v=el.value;
- let r=document.getElementById('result');
- let okLen=[...v].length>=8;
+ ratePassword();
+ let len=[...v].length;
  let letter=/[A-Za-z\u0600-\u06FF]/.test(v);
+ let upper=/[A-Z]/.test(v);
+ let lower=/[a-z]/.test(v);
  let number=/[0-9۰-۹]/.test(v);
- el.value='';
- if(okLen&&letter&&number){
+ let symbol=/[^A-Za-z0-9\u0600-\u06FF]/.test(v);
+ let common=/^(123456|12345678|password|qwerty|111111|000000|۱۲۳۴۵۶|۱۲۳۴۵۶۷۸)$/i.test(v);
+ let score=0;
+ if(len>=8)score++;
+ if(len>=12)score++;
+ if(letter&&number)score++;
+ if(upper&&lower)score++;
+ if(symbol)score++;
+ if(common||len<6)score=0;
+ if(score>=4&&!common){
   passwordWon=true;
-  r.textContent='آفرین! مأموریت را با موفقیت انجام دادی! 🏆🎉';
-  r.style.background='#dcf8e9';
+  document.getElementById('result').textContent='آفرین! رمز تمرینی تو قوی است. مأموریت را با موفقیت انجام دادی! 🏆🎉';
+  document.getElementById('result').style.background='#dcf8e9';
   stars++;confetti();
   document.getElementById('finishContent').insertAdjacentHTML('beforeend',
   '<p><b>🏆 قهرمان هویت دیجیتال شدی!</b></p><button class="primary" onclick="mapScreen()">دیدن نقشه مراحل</button>');
  }else{
-  let miss=[];
-  if(!okLen)miss.push('حداقل ۸ نویسه');
-  if(!letter)miss.push('حرف');
-  if(!number)miss.push('عدد');
-  r.textContent='یک بار دیگر تلاش کن؛ رمزت به '+miss.join(' و ')+' نیاز دارد.';
+  document.getElementById('result').textContent='هنوز به اندازه کافی قوی نیست. نیکو پیشنهاد می‌کند طول رمز و تنوع حروف، عدد و نشانه‌ها را بیشتر کنی.';
  }
+ el.value='';
 }
 function confetti(){
  let c=document.getElementById('confetti');
